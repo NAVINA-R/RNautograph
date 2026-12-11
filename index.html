@@ -78,13 +78,29 @@ function loop(){raf=requestAnimationFrame(loop);const now=Date.now(),X=fxc;X.cle
  bits=bits.filter(p=>now<p.b&&p.y<innerHeight+50);
  for(const p of bits){p.y+=p.vy;p.r+=p.vr;p.vy+=.02;X.save();X.translate(p.x,p.y);X.rotate(p.r);X.fillStyle=p.c;X.fillRect(-p.w/2,-p.h/2,p.w,p.h);X.restore()}
  if(!bits.length){cancelAnimationFrame(raf);raf=0}}
-let last=0;
-addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const n=Date.now();if(n-last<70)return;last=n;
+let last=0;function makeTwinkle(x,y){
  const sp=el('span','tw','✦✧♡·'[Math.random()*4|0]);
- sp.style.left=e.clientX+'px';sp.style.top=e.clientY+'px';sp.style.color=SPK[Math.random()*SPK.length|0];
- document.body.appendChild(sp);setTimeout(()=>sp.remove(),850)});
+ sp.style.left=x+'px';sp.style.top=y+'px';
+ sp.style.color=SPK[Math.random()*SPK.length|0];
+ document.body.appendChild(sp);
+ setTimeout(()=>sp.remove(),850);
+}
+addEventListener('pointermove',e=>{
+ // Mouse: sparkle while moving. Touch: sparkle only while the finger is dragging.
+ if(e.pointerType==='touch' && e.buttons===0)return;
+ const n=Date.now(),delay=e.pointerType==='touch'?45:70;
+ if(n-last<delay)return;
+ last=n;
+ makeTwinkle(e.clientX,e.clientY);
+});
+addEventListener('pointerdown',e=>{
+ // Show an immediate sparkle when someone taps the screen.
+ if(e.pointerType==='touch')makeTwinkle(e.clientX,e.clientY);
+});
 
 $('#cv').addEventListener('click',()=>{const w=$('#cvw');if(w.dataset.o)return;w.dataset.o=1;w.classList.add('go');
+ setTimeout(()=>{$('#cover').classList.add('gone');confetti();setTimeout(()=>{const c=$('#cover');c&&c.remove()},650)},1100)});
+
  setTimeout(()=>{$('#cover').classList.add('gone');confetti();setTimeout(()=>{const c=$('#cover');c&&c.remove()},650)},1100)});
 
 /* ---- cloud: Supabase (anon insert for friends, magic-link read for Navina) ---- */
