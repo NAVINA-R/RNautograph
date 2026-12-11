@@ -101,8 +101,6 @@ addEventListener('pointerdown',e=>{
 $('#cv').addEventListener('click',()=>{const w=$('#cvw');if(w.dataset.o)return;w.dataset.o=1;w.classList.add('go');
  setTimeout(()=>{$('#cover').classList.add('gone');confetti();setTimeout(()=>{const c=$('#cover');c&&c.remove()},650)},1100)});
 
- setTimeout(()=>{$('#cover').classList.add('gone');confetti();setTimeout(()=>{const c=$('#cover');c&&c.remove()},650)},1100)});
-
 /* ---- cloud: Supabase (anon insert for friends, magic-link read for Navina) ---- */
 (async()=>{
  try{
