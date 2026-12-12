@@ -41,7 +41,7 @@
  <label class="lb" for="name">Name</label>
  <input class="in" id="name" maxlength="40" placeholder="Your name">
  <label class="lb" for="msg">Message</label>
- <textarea class="in" id="msg" maxlength="280" placeholder="Your note…"></textarea>
+ <textarea class="in" id="msg" placeholder="Your note…"></textarea>
  <span class="lb">Note colour</span><div class="rw" id="csw"></div>
  <span class="lb">Handwriting</span><div class="rw" id="fbw"></div>
  <span class="lb">Sticker</span><div class="rw" id="stw"></div>
@@ -146,7 +146,7 @@ function card(e,i){
  if(STK.includes(e.sticker))n.appendChild(el('div','stk',e.sticker));
  const dm=String(e.doodle||'');
  if(dm.startsWith('data:image/png;base64,')){const im=el('img','dood');im.src=dm;n.appendChild(im)}
- const m=el('div','msg',String(e.msg||'').slice(0,280));
+ const m=el('div','msg',String(e.msg||''));
  m.style.fontFamily=FN[+e.font]||FN[0];n.appendChild(m);
  const ft=el('div','ft');ft.appendChild(el('span',null,'— '+String(e.name||'').slice(0,40)));
  const hb=el('button','hrt');const key='nvlike_'+id;hb.textContent=LS.g(key)?'💗':'🤍';
@@ -211,7 +211,7 @@ async function save(){
  if(!sb){btn.textContent="Can't save right now — check your connection 📡";return}
  if(Date.now()-(LS.g('nv_rate')||0)<60000){btn.textContent='Slow down ⏳ one note a minute';return}
  btn.disabled=true;
- const row={device_id:dev(),name:nm.value.trim().slice(0,40),msg:ms.value.trim().slice(0,280),color:cS,font:fS,sticker:STK[sS],ts:Date.now()};
+ const row={device_id:dev(),name:nm.value.trim().slice(0,40),msg:ms.value.trim(),color:cS,font:fS,sticker:STK[sS],ts:Date.now()};
  if(drawn){try{const u=dcv.toDataURL('image/png');
   if(u.startsWith('data:image/png;base64,')){
    if(u.length>150000){btn.disabled=false;btn.textContent='Doodle too big — clear it or draw smaller';return}
