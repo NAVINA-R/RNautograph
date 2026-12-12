@@ -222,7 +222,7 @@ const r=await fetch(SB_URL+'/rest/v1/entries?on_conflict=device_id',{method:'POS
     headers:{
         apikey:SB_KEY,
         'Content-Type':'application/json',
-        Prefer:'return=minimal'
+        Prefer:'resolution=merge-duplicates,return=minimal'
     },
     body:JSON.stringify([row])});
 if(!r.ok){
