@@ -41,7 +41,7 @@
  <label class="lb" for="name">Name</label>
  <input class="in" id="name" maxlength="40" placeholder="Your name">
  <label class="lb" for="msg">Message</label>
- <textarea class="in" id="msg" placeholder="Your note…"></textarea>
+ <textarea class="in" id="msg" maxlength="10000" placeholder="Your note…"></textarea>
  <span class="lb">Note colour</span><div class="rw" id="csw"></div>
  <span class="lb">Handwriting</span><div class="rw" id="fbw"></div>
  <span class="lb">Sticker</span><div class="rw" id="stw"></div>
@@ -218,18 +218,31 @@ async function save(){
    row.doodle=u}}catch(x){}}
  try{
   
-const r=await fetch(SB_URL+'/rest/v1/entries?on_conflict=device_id',{method:'POST',
-    headers:{
-        apikey:SB_KEY,
-        'Content-Type':'application/json',
-        Prefer:'resolution=merge-duplicates,return=minimal'
+
+const r = await fetch(SB_URL + '/rest/v1/rpc/save_autograph', {
+    method: 'POST',
+    headers: {
+        apikey: SB_KEY,
+        'Content-Type': 'application/json'
     },
-    body:JSON.stringify([row])});
-if(!r.ok){
-    const detail=await r.text();
-    console.error('Supabase Error:',r.status,detail);
+    body: JSON.stringify({
+        p_device_id: row.device_id,
+        p_name: row.name,
+        p_msg: row.msg,
+        p_color: row.color,
+        p_font: row.font,
+        p_sticker: row.sticker,
+        p_ts: row.ts,
+        p_doodle: row.doodle || null
+    })
+});
+
+if (!r.ok) {
+    const detail = await r.text();
+    console.error('Supabase RPC Error:', r.status, detail);
     throw new Error(detail);
 }
+
   LS.s('nv_rate',Date.now());
   nm.value='';ms.value='';cS=fS=sS=0;drawn=false;dctx.clearRect(0,0,400,160);sync();
   btn.disabled=false;btn.textContent='Sign ✨';closeM();confetti();
